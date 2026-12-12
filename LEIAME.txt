@@ -1,0 +1,29 @@
+REI DO AÇAÍ — Pix (Bunni Pay) + endereço salvo no Supabase — pronto para a Vercel
+
+ESTRUTURA
+  public/   o site (index.html, endereco.html, script.js, style.css, images)
+  api/      funções que a Vercel executa (gerar Pix, ver status, salvar endereço, /api/saude)
+  lib/      lógica compartilhada (preços, Bunni Pay, Supabase)
+  server.js só para testar no seu PC (na Vercel não é usado)
+
+TESTAR NO PC (opcional)
+  1) Copie .env.example para .env (PowerShell: copy .env.example .env) e preencha as 3 variáveis.
+  2) node server.js   ->   abra http://localhost:3000
+
+PUBLICAR NA VERCEL
+  1) Suba esta pasta para um repositório no GitHub. O .gitignore já impede o envio do .env.
+  2) Na Vercel: Add New > Project > importe o repositório.
+  3) Framework Preset: "Other". Deixe Build Command vazio.
+     Se o site der 404 depois do deploy, em Settings > Build and Deployment, defina Output Directory = public.
+  4) Antes de clicar em Deploy, abra "Environment Variables" e cadastre (os mesmos nomes do .env):
+       BUNNI_API_KEY        = sua chave da Bunni Pay
+       SUPABASE_URL         = https://mgvmoiktjpslevxntoqf.supabase.co
+       SUPABASE_SECRET_KEY  = sua chave sb_secret_...
+  5) Deploy. Depois, abra  https://SEU-SITE.vercel.app/api/saude
+     Deve mostrar "bunni":"ok" e "supabase":"ok". (Não mostra nenhuma chave.)
+  6) Mudou uma variável depois? Faça um novo deploy (Deployments > ... > Redeploy).
+
+PREÇOS: ficam em lib/core.js (o que é cobrado) e em public/script.js (o que aparece na tela).
+Se mudar um, mude o outro, com os mesmos ids (300, 500, 700).
+
+SUPABASE: já rodou o supabase.sql no SQL Editor? Seus pedidos ficam em Table Editor > pedidos.

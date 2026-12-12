@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rei Do Açaí</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="logo" href="#" id="logo">Rei do Açaí</a>
+    <nav aria-label="Principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Açaí cremoso, feito na hora.</h1>
+    <p>Escolha o tamanho e pague por Pix ou cartão.</p>
+  </section>
+
+  <main>
+    <section id="cardapio" aria-labelledby="t-cardapio">
+      <h2 id="t-cardapio">Cardápio</h2>
+      <div id="lista-cardapio" class="grade"></div>
+    </section>
+
+    <section id="detalhes-produto" hidden aria-live="polite"></section>
+  </main>
+
+  <footer id="contato">
+    <p><strong>Rei do Açaí</strong></p>
+    <p id="sobre">Açaí preparado na hora, do jeito que você gosta.</p>
+  </footer>
+</body>
+</html>

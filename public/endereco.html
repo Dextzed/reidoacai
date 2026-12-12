@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Endereço de entrega — Rei Do Açaí</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo"><a class="logo" href="/">Rei do Açaí</a></header>
+  <main class="entrega">
+    <h2>Endereço de entrega</h2>
+    <div id="msg" aria-live="polite"></div>
+    <form id="form" class="form" novalidate hidden>
+      <div class="campo full"><label for="nome">Nome completo</label><input id="nome" autocomplete="name"></div>
+      <div class="campo full"><label for="telefone">WhatsApp / telefone</label><input id="telefone" inputmode="numeric" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+      <div class="campo"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000"></div>
+      <div class="campo"><label for="numero">Número</label><input id="numero" autocomplete="off" placeholder="123 ou S/N"></div>
+      <div class="campo full"><label for="rua">Rua</label><input id="rua" autocomplete="address-line1"></div>
+      <div class="campo full"><label for="complemento">Complemento (opcional)</label><input id="complemento" autocomplete="address-line2"></div>
+      <div class="campo full"><label for="bairro">Bairro</label><input id="bairro"></div>
+      <div class="campo"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2"></div>
+      <div class="campo"><label for="estado">Estado (UF)</label><input id="estado" maxlength="2" placeholder="MG" autocomplete="address-level1"></div>
+      <div class="campo full"><label for="referencia">Ponto de referência (opcional)</label><input id="referencia"></div>
+      <button class="btn" type="submit" id="enviar">Confirmar endereço</button>
+    </form>
+  </main>
+<script>
+(() => {
+  const $ = (i) => document.getElementById(i);
+  const id = new URLSearchParams(location.search).get("pedido");
+  const msg = (t, tipo) => { const p = document.createElement("p"); p.className = "msg " + (tipo || ""); p.textContent = t; $("msg").replaceChildren(p); };
+  const dig = (s) => s.replace(/\D/g, "");
+  const brl = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const campos = ["nome","telefone","cep","numero","rua","complemento","bairro","cidade","estado","referencia"];
+
+  $("telefone").addEventListener("input", (e) => {
+    const d = dig(e.target.value).slice(0, 11);
+    e.target.value = d.replace(/^(\d{2})(\d)/, "($1) $2").replace(/(\d{4,5})(\d{4})$/, "$1-$2");
+  });
+  $("estado").addEventListener("input", (e) => (e.target.value = e.target.value.replace(/[^a-zA-Z]/g, "").toUpperCase()));
+  $("cep").addEventListener("input", async (e) => {
+    const d = dig(e.target.value).slice(0, 8);
+    e.target.value = d.replace(/^(\d{5})(\d)/, "$1-$2");
+    if (d.length !== 8) return;
+    try { // preenche rua/bairro/cidade sozinho (ViaCEP); se falhar, é só digitar
+      const j = await (await fetch(`https://viacep.com.br/ws/${d}/json/`)).json();
+      if (j.erro) return;
+      $("rua").value = j.logradouro || $("rua").value; $("bairro").value = j.bairro || $("bairro").value;
+      $("cidade").value = j.localidade || $("cidade").value; $("estado").value = j.uf || $("estado").value;
+      $("numero").focus();
+    } catch {}
+  });
+
+  async function iniciar() {
+    if (!id) return msg("Pedido não encontrado. Volte ao cardápio e faça seu pedido.", "erro");
+    msg("Verificando seu pagamento…");
+    try {
+      const r = await (await fetch("/api/pedido/" + encodeURIComponent(id))).json();
+      if (!r.ok) throw new Error(r.erro);
+      if (!r.pago) return msg("Ainda não recebemos a confirmação do pagamento. Se você já pagou, aguarde alguns instantes e recarregue a página.", "erro");
+      const resumo = [r.produto, r.valor != null ? brl(r.valor) : null].filter(Boolean).join(" — ");
+      msg("✅ Pagamento confirmado" + (resumo ? ": " + resumo : "") + (r.enderecoEnviado ? ". Já recebemos seu endereço; envie de novo só se quiser corrigir." : ". Agora informe onde entregar."), "ok");
+      $("form").hidden = false;
+    } catch (e) { msg(e.message || "Não foi possível verificar o pedido agora. Recarregue a página.", "erro"); }
+  }
+
+  $("form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const b = { pagamentoId: id }; campos.forEach((c) => (b[c] = $(c).value));
+    $("enviar").disabled = true;
+    try {
+      const r = await fetch("/api/endereco", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.erro || "Não foi possível salvar. Tente novamente.");
+      $("form").hidden = true;
+      msg("✅ Endereço recebido! Seu açaí já está sendo preparado. Obrigado!", "ok");
+      window.scrollTo({ top: 0 });
+    } catch (e) { msg(e.message, "erro"); $("enviar").disabled = false; }
+  });
+  iniciar();
+})();
+</script>
+</body>
+</html>
