@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rei Do Açaí — açaí cremoso, direto na sua porta</title>
+  <meta name="description" content="Crie sua conta em 1 minuto, escolha o tamanho do açaí e pague no Pix.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="logo" href="#" id="logo">Rei do Açaí</a>
+    <nav aria-label="Principal">
+      <a href="#cardapio" id="nav-cardapio">Cardápio</a>
+      <span id="area-conta" class="area-conta"></span>
+    </nav>
+  </header>
+
+  <div id="vista-inicio">
+    <section class="hero">
+      <div class="hero-texto">
+        <h1>Açaí cremoso, direto na sua porta.</h1>
+        <p>Crie sua conta em 1 minuto, escolha o tamanho e pague no Pix. Seu endereço fica salvo para os próximos pedidos.</p>
+        <a class="btn btn-banana" href="#cardapio">Ver o cardápio</a>
+      </div>
+      <div class="hero-foto">
+        <img src="images/acai700.png" alt="Copo de açaí em camadas, com banana, morangos e frutinhas de açaí ao lado">
+        <span class="selo">a partir de <strong>R$&nbsp;12,99</strong></span>
+      </div>
+    </section>
+
+    <ol class="passos" aria-label="Como pedir">
+      <li><b>1</b> Crie sua conta</li>
+      <li><b>2</b> Escolha o tamanho</li>
+      <li><b>3</b> Pague no Pix</li>
+    </ol>
+
+    <main>
+      <section id="cardapio" aria-labelledby="t-cardapio">
+        <h2 id="t-cardapio">Escolha seu tamanho</h2>
+        <div id="lista-cardapio" class="grade"></div>
+      </section>
+    </main>
+  </div>
+
+  <main id="vista-conta" hidden></main>
+  <main id="vista-produto" hidden></main>
+
+  <footer id="contato">
+    <p><strong>Rei do Açaí</strong></p>
+    <p>Açaí preparado na hora, do jeito que você gosta.</p>
+  </footer>
+</body>
+</html>

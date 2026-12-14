@@ -1,0 +1,26 @@
+REI DO AÇAÍ — conta primeiro, depois a compra (Pix Bunni Pay + Supabase) — pronto para a Vercel
+
+FLUXO: cliente clica em Comprar -> cria a conta (dados + endereço) ou entra -> vai para o pagamento no Pix
+-> pagamento confirmado automaticamente. Quem já tem conta (e está logado) vai direto ao pagamento.
+Sem conta não dá para gerar Pix (o servidor também bloqueia, não só a tela).
+
+ESTRUTURA
+  public/   o site (index.html, script.js, style.css, images)
+  api/      funções da Vercel: conta/criar, conta/entrar, conta/sair, conta/eu, pix, pix/[id], saude
+  lib/      lógica compartilhada (preços, contas, Bunni Pay, Supabase)
+  server.js só para testar no PC (na Vercel não é usado)
+
+SUPABASE — IMPORTANTE (mudou: agora tem a tabela de clientes)
+  Abra o SQL Editor, cole TODO o supabase.sql e clique em Run. Pode rodar de novo, não apaga nada.
+  Seus clientes ficam em Table Editor > clientes e os pedidos em pedidos (com o endereço da época).
+
+VARIÁVEIS (.env no PC / Environment Variables na Vercel)
+  BUNNI_API_KEY, SUPABASE_URL, SUPABASE_SECRET_KEY   (as mesmas de antes)
+  A sessão do cliente é assinada com a SUPABASE_SECRET_KEY: se você trocar essa chave, todo mundo precisa entrar de novo.
+
+TESTAR NO PC (opcional): copie .env.example para .env, preencha, rode  node server.js  e abra http://localhost:3000
+
+PUBLICAR: suba para o GitHub (git add . / git commit / git push). A Vercel publica sozinha a cada push.
+Depois abra /api/saude: deve mostrar "bunni":"ok" e "supabase":"ok".
+
+PREÇOS: lib/core.js (o que é cobrado) e public/script.js (o que aparece). Mantenha iguais, com os mesmos ids (300, 500, 700).
